@@ -112,7 +112,7 @@
   * `[Completar si hubo ajustes o descartes en consultas o esquemas, o escribir "No aplica."]`
     
 * **Próximos pasos y responsables:**
-  * `[Completar próximas tareas de pruebas, implementación]`
+  * Probar el sistema de flujo si se encuentra óptimo y seguir avanzando en lo detalles de la presentación 
 
 
 
