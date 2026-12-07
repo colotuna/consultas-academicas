@@ -18,7 +18,7 @@
 
 ### Sesión 1 — Organización inicial y coordinación del grupo
 
-* **Fecha y participantes:** `2026-12-01` — `[Franco, Mathias e Isabel]`
+* **Fecha y participantes:** `01-12-2026` — `[Franco, Mathias e Isabel]`
 * **Propósito de la sesión:** Crear el grupo de WhatsApp, conocer la disponibilidad horaria de cada integrante para adaptar el entorno de trabajo y coordinar una llamada grupal.
   * Creación del grupo de WhatsApp del equipo.
   * Relevamiento de horarios laborales, situaciones y dedicaciones de tiempo de cada integrante.
@@ -33,7 +33,7 @@
 
 ### Sesión 2 — Llamada grupal, esquema y arquitectura del sistema
 
-* **Fecha y participantes:** `2026-12-04` — `[Isabel, Franco y Mathias]`
+* **Fecha y participantes:** `04-12-2026` — `[Isabel, Franco y Mathias]`
 * **Propósito de la sesión:** Crear las cuentas iniciales de trabajo, revisar consultas y definir el mapa conceptual del sistema.
 * **Cambios realizados y evidencia asociada:**
   * Definición del nombre del grupo (`[Grupo FIM]`).
@@ -54,14 +54,14 @@
 
 ### Sesión 3 — Diseño de presentación y creación de nuevas preguntas para añadir al inbox.
 
-* **Fecha y participantes:** `2026-12-05` — `[Mathias, Franco e Isabel]`
+* **Fecha y participantes:** `05-12-2026` — `[Mathias, Franco e Isabel]`
 * **Propósito de la sesión:** Diseñar presentación para conocer opinión de profesores en la próxima clase y Crear preguntas para inbox.
 * **Cambios realizados y evidencia asociada:**
   * Preparación del modelo de presentación  
   * Concresión del mapa conceptual del funcionamiento con Python y n8n. 
     
 * **Decisiones y motivos:**
-  * Mientras Franco se encargaba de integrar Python y n8n, Mathias e Isabel se encargaron de crear nuevas consultas para luego pasar por el proceso de validación de respuestas en el sistema.
+  * Mientras Franco se encarga de integrar Python y n8n, Mathias e Isabel se encargan de crear nuevas consultas para luego pasar por el proceso de validación de respuestas en el sistema.
   * Se realizaron las primeras integraciones y configuraciones del flujo de trabajo.
     
 * **Dificultades y cómo se investigaron:**
@@ -77,7 +77,7 @@
 
 ### Sesión 4 — Diseño de presentación
 
-* **Fecha y participantes:** `2026-12-06` — `[Mathias e  Isabel]`
+* **Fecha y participantes:** `06-12-2026` — `[Mathias e  Isabel]`
 * **Propósito de la sesión:** Diseñar presentación para conocer opinión de profesores en la próxima clase.
 * **Cambios realizados y evidencia asociada:**
   * Se conversó la implementación de una herramienta de IA para diseño y se llevaron a cabo pruebas de plantillas para adaptarlas a nuestro propósito.
@@ -86,29 +86,22 @@
     
 * **Decisiones y motivos:**
   * Se ajustó el mapa conceptual para ordenar la lógica del sistema y llegar a una opinión unánime en su estructura e implementación. 
-
-* **Dificultades y cómo se investigaron:**
-  * `[Completar si hubo dificultades al configurar n8n, Gmail o el flujo]`
-* **Uso de IA o ayuda externa y cómo se verificó:**
-  * `[Completar si se usó IA o ayuda externa y cómo se comprobó]`
-* **Material generado que se corrigió o descartó y motivo:**
-  * `[Completar si hubo ajustes o descartes en consultas o esquemas, o escribir "No aplica."]`
+    
 * **Próximos pasos y responsables:**
-  * `[Seguir con la estructura del flujo de trabajo, todo el equipo se responsabiliza en concretar una reunión para ello]`
+  * Seguir con la estructura del flujo de trabajo, todo el equipo se responsabiliza en concretar una reunión para llevarlo a cabo
 
 ---
 
 ### Sesión 5 — Trabajando en conjunto con el flujo de trabajo
 
-* **Fecha y participantes:** `2026-12-08` — `[Mathias, Franco e  Isabel]`
+* **Fecha y participantes:** `07-12-2026` — `[Mathias, Franco e  Isabel]`
 * **Propósito de la sesión:** Analizar el flujo de trabajo y seguir trabajando en su estructura. 
 * **Cambios realizados y evidencia asociada:**
   * Se sigue trabajando en las configuraciones pendientes para comenzar con las primeras pruebas.
   * Se conversó la implementación de agregar habilidades al flujo de trabajo para la detección de consultas más complejas. 
     
 * **Decisiones y motivos:**
-  *
-  *
+  * De acuerdo a la implementación de nuevas habilidades, se consideró mantenernos al pie de los requerimientos para estar tranquilos que de lo que está ya funciona adecuadamente y no desviarnos en otras prioridades que no son requeridas actualmente. 
 
   
 * **Dificultades y cómo se investigaron:**
@@ -117,6 +110,7 @@
   * `[Completar si se usó IA o ayuda externa y cómo se comprobó]`
 * **Material generado que se corrigió o descartó y motivo:**
   * `[Completar si hubo ajustes o descartes en consultas o esquemas, o escribir "No aplica."]`
+    
 * **Próximos pasos y responsables:**
   * `[Completar próximas tareas de pruebas, implementación]`
 
