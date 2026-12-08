@@ -3,8 +3,8 @@
 ## Resumen
 Demostración del sistema de gestión de consultas para **Centro Horizonte** con n8n, Python y Gemini.
 
-## Responsable y guion
-* **Autora:** `isabelperazzo27` (`isabelperazzo095@gmail.com`) — [Completar roles y puntos de exposición].
+## Responsables y guion
+* Isabel, Franco y Mathias
 
 ## Pasos de demostración
 1. Levantar n8n según `compose.yaml` y verificar `workflow.json`.
