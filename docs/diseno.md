@@ -42,3 +42,44 @@ El trabajo se divide entre la configuración del entorno y el flujo en n8n, el d
 
 * **Actividades y responsabilidades:** Cada integrante asume tareas concretas (entorno y flujo, lógica y pruebas, documentación y presentación) y registra los avances en la bitácora y el repositorio.
 * **Revisión entre integrantes:** Antes de dar por cerrado un cambio relevante, otro integrante revisa el código, el flujo o el documento para comprobar claridad, coherencia con el contrato y ausencia de datos sensibles.
+
+---
+
+## Uso responsable de IA
+
+### Datos
+* **Documentación y consultas:** El sistema utiliza la base documental de referencia y las consultas de entrada del proyecto como contexto para Gemini (sin entrenar ni ajustar pesos del modelo).
+* **Ambigüedades, vacíos y limitaciones:** Pueden existir consultas incompletas, redactadas de forma coloquial o con distintos giros, así como vacíos o redacciones ambiguas en la documentación de referencia que afecten la precisión o cobertura de las respuestas.
+* **Reconocimiento de información insuficiente:** Ante falta de respaldo documental claro o ambigüedad, el criterio del flujo busca evitar respuestas sin sustento y derivar el caso a revisión humana, en línea con los escenarios registrados en `docs/pruebas.md`.
+
+### Herramientas y procesos
+* **Tecnologías, modelo y fuentes:** Integración de Python, n8n y un modelo Gemini apoyada en la documentación del proyecto y las definiciones técnicas del repositorio.
+* **Decisiones, verificación y evidencias:** Las decisiones de diseño, cambios de enfoque y criterios de validación se apoyan en las evidencias de ejecución y los resultados documentados en `docs/pruebas.md` y en el historial registrado en `docs/bitacora.md`, verificando salidas y evitando duplicar en este apartado el detalle ya asentado en esos archivos.
+
+### Seguridad y privacidad
+* **Flujo de datos y almacenamiento local:** Solo se envían al flujo y al modelo los datos necesarios para procesar la consulta y su contexto, conservando localmente la configuración de trabajo y las evidencias del entorno.
+* **Claves, revisión de entregas y datos reales:** Las credenciales se mantienen fuera del repositorio mediante archivos de ejemplo/configuración local; antes de cada commit o entrega se revisan archivos, capturas y salidas para no exponer secretos ni datos sensibles. Si se incorporaran datos reales de personas o trámites, aumentarían los riesgos de privacidad, exposición de datos personales y daño ante una respuesta incorrecta o mal derivada.
+
+### Funcionalidades y limitaciones
+* **Alcance y derivación humana:** El sistema está acotado a responder consultas respaldadas en su base documental y a señalar cuándo corresponde derivar a revisión humana cuando el caso excede el respaldo disponible o requiere criterio humano.
+* **Variaciones de consulta y comunicación de límites:** Las consultas ambiguas, incompletas o formuladas de distintas maneras pueden requerir normalización o derivación; a quien utilice la herramienta se le debe comunicar claramente que las respuestas automáticas dependen de la documentación disponible y que los casos dudosos o sensibles pasan a revisión humana.
+
+### Análisis y propuestas de mejora
+* **Riesgos, consecuencias y personas afectadas:**
+  * *Respuesta sin respaldo suficiente o ante consulta ambigua:* podría entregar información incompleta o imprecisa, afectando principalmente a estudiantes o personas que consultan sobre trámites o requisitos.
+  * *Derivación excesiva o errónea:* podría demorar respuestas simples o dejar sin derivar un caso que sí necesita atención humana, afectando tanto a quienes consultan como al personal que revisa.
+  * *Fallas técnicas o exposición inadvertida de información:* interrupciones en n8n/Python/Gemini o descuidos en archivos y capturas afectarían la continuidad del prototipo y la confidencialidad de los datos.
+* **Fundamento:** Este análisis se apoya en la estructura de decisiones del diseño, los casos y observaciones de `docs/pruebas.md` y las decisiones y registros de `docs/bitacora.md`.
+* **Medidas implementadas vs. mejoras pendientes:**
+  * *Implementadas:* Separación de roles entre Python, n8n y Gemini; exigencia de respaldo documental y camino de derivación humana; resguardo de credenciales fuera del repositorio y revisión de archivos antes de publicar.
+  * *Mejoras pendientes:* Ampliar y refinar los casos de prueba en `docs/pruebas.md` para cubrir más variantes de redacción y casos borde, ajustar criterios de derivación a partir de resultados observados y fortalecer controles de validación de entrada y salida.
+
+
+
+
+
+
+
+
+
+
