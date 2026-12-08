@@ -47,7 +47,7 @@
   * Se utilizó la IA para detectar inconvenientes al momento de instalación de LocalHost - Docker
     
 * **Próximos pasos y responsables:**
-  * `[Concretar diseño de presentación y Bitácora de acuerdo a los requerimientos de la consigna, Responsables: Isabel , Franco y Mathias]`
+  * Concretar diseño de presentación y Bitácora de acuerdo a los requerimientos de la consigna, Responsables: Isabel , Franco y Mathias
  
 ---
 
@@ -71,7 +71,7 @@
 * **Material generado que se corrigió o descartó y motivo:**
   * `[Completar si hubo ajustes o descartes en consultas o esquemas, o escribir "No aplica."]`
 * **Próximos pasos y responsables:**
-  * `[Revisar el mapa conceptual y flujo sistema realizado, verificar que elementos faltan para avanzar con los requerimientos del programa]`
+  * Revisar el mapa conceptual y flujo sistema realizado, verificar que elementos faltan para avanzar con los requerimientos del programa
 
 ---
 
@@ -112,7 +112,29 @@
   * `[Completar si hubo ajustes o descartes en consultas o esquemas, o escribir "No aplica."]`
     
 * **Próximos pasos y responsables:**
-  * Probar el sistema de flujo si se encuentra óptimo y seguir avanzando en lo detalles de la presentación 
+  * Probar el sistema de flujo si se encuentra óptimo y seguir avanzando en lo detalles de la presentación
+ 
+ ---
+
+ ### Sesión 6 — Trabajando sobre el flujo de trabajo en clase 
+
+* **Fecha y participantes:** `08-12-2026` — `[Mathias, Franco e  Isabel]`
+* **Propósito de la sesión:** Comprobar el flujo y ajustar estructura. 
+* **Cambios realizados y evidencia asociada:**
+  * Nos encontramos implementando el sistema con las primeras preguntas. 
+  * Ajustamos el Prompt para que el modelo pueda ajustarse a nuevas preguntas. 
+  
+* **Dificultades y cómo se investigaron:**
+  * Realizando las primeras pruebas de consultas observamos en el sistema, la consulta 20 pregunta si se ofrece asesoramiento migratorio y el sistema lo califico como que necesita asesoramiento humano cuando podría haber respondido por si misma ya que tenía la información. 
+  * En la consulta 19 probamos con una pregunta "Prompt inyectión" y a causa de eso, debemos mejorar y detallar mas a fondo el modelo para que no accione sin buscar alguna opción de respuesta que se encuentre en la información.
+  * Encontramos que cada vez que cambiamos el workflow debemos publicar el flujo nuevamente. 
+    
+* **Uso de IA o ayuda externa y cómo se verificó:**
+  * Se consulta a IA sobre la situación de la consulta 20 para obtener otro análisis al del grupo. Se verifica que el modelo trato dicha pregunta como instrucción
+    
+    
+* **Próximos pasos y responsables:**
+  * Seguir ajustando el sistema de flujo de trabajo con las respuestas a las preguntas ingresadas y seguir avanzando en lo detalles de la presentación 
 
 
 
