@@ -48,7 +48,7 @@ El trabajo se divide entre la configuración del entorno y el flujo en n8n, el d
 ## Uso responsable de IA
 
 ### Datos
-* **Documentación y consultas:** El sistema utiliza la base documental de referencia y las consultas de entrada del proyecto como contexto para Gemini (sin entrenar ni ajustar pesos del modelo).
+* **Documentación y consultas:** El sistema utiliza la base documental de referencia y las consultas de entrada del proyecto como contexto para Gemini.
 * **Ambigüedades, vacíos y limitaciones:** Pueden existir consultas incompletas, redactadas de forma coloquial o con distintos giros, así como vacíos o redacciones ambiguas en la documentación de referencia que afecten la precisión o cobertura de las respuestas.
 * **Reconocimiento de información insuficiente:** Ante falta de respaldo documental claro o ambigüedad, el criterio del flujo busca evitar respuestas sin sustento y derivar el caso a revisión humana, en línea con los escenarios registrados en `docs/pruebas.md`.
 
