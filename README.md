@@ -66,6 +66,7 @@ cp .env.example .env
 ---
 
 ## Enlaces de documentación
+
 * [`../docs/diseno.md`](../docs/diseno.md)
 * [`../docs/bitacora.md`](../docs/bitacora.md)
 * [`../docs/pruebas.md`](../docs/pruebas.md)
