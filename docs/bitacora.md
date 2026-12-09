@@ -138,7 +138,7 @@
 
 ---
 
-### Sesión 7 — Trabajando sobre el flujo de trabajo 
+### Sesión 7 — Implementando el flujo de trabajo 
 
 * **Fecha y participantes:** `09-12-2026` — `[Mathias, Franco e  Isabel]`
 * **Propósito de la sesión:** Ajustar el flujo de trabajo y realizar algunas pruebas mas de consultas  
