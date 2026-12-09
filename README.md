@@ -56,8 +56,8 @@ Consulta primero la [Guía común de instalación](docs/instalacion.md) para req
 
 ### 1. Clonar y preparar entorno
 ```bash
-git clone [https://github.com/](https://github.com/)[usuario-o-organizacion]/[nombre-del-repo].git
-cd [nombre-del-repo]
+git clone [https://github.com/colotuna/consultas-academicas.git](https://github.com/colotuna/consultas-academicas.git)
+cd consultas-academicas
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
