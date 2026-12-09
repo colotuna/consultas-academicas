@@ -1,5 +1,15 @@
 # Consultas Académicas — Asistente Automatizado con IA
 
+# Documentación de la solución del equipo
+
+## Nombre del equipo e integrantes
+
+* **Equipo:** [Grupo FIM]
+* **Integrantes:**
+  * Mathias Musto
+  * Franco Brajús
+  * Isabel Perazzo
+
 Proyecto integrador desarrollado en el marco del curso **"Desarrollo de soluciones digitales con IA"** de **UTEC**.
 
 El sistema automatiza la atención y respuesta a consultas frecuentes dirigidas a una institución educativa, integrando tres componentes principales:
@@ -26,3 +36,29 @@ El sistema automatiza la atención y respuesta a consultas frecuentes dirigidas 
 
 3 # Procesamiento IA: n8n consulta la API de Gemini Flash con el contexto institucional y devuelve la respuesta estructurada al cliente.
 
+---
+
+## Qué construimos y cómo recorre el sistema una consulta
+
+Construimos un prototipo para gestionar y responder consultas de **Centro Horizonte** combinando **n8n**, un procesador en **Python** (`processor.py`) y la **API de Gemini**.
+
+Recorrido de una consulta:
+1. **Ingreso:** Llega una consulta y dispara el flujo en **n8n**.
+2. **Validación y envío:** n8n prepara los datos y los envía al procesador en Python.
+3. **Procesamiento con IA:** `processor.py` normaliza el texto, arma el prompt y consulta a la API de Gemini para clasificar o redactar una respuesta.
+4. **Respuesta y registro:** n8n recibe el resultado, registra el evento y envía la salida correspondiente.
+
+---
+
+## Instalación, importación y ejecución desde una copia limpia
+
+Consulta primero la [Guía común de instalación](docs/instalacion.md) para requisitos base y credenciales generales.
+
+### 1. Clonar y preparar entorno
+```bash
+git clone [https://github.com/](https://github.com/)[usuario-o-organizacion]/[nombre-del-repo].git
+cd [nombre-del-repo]
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
