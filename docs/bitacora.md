@@ -122,7 +122,7 @@
 * **Propósito de la sesión:** Comprobar el flujo y ajustar estructura. 
 * **Cambios realizados y evidencia asociada:**
   * Nos encontramos implementando el sistema con las primeras preguntas. 
-  * Ajustamos el Prompt para que el modelo pueda ajustarse a nuevas preguntas. 
+  * Ajustamos el Prompt para que el modelo pueda ajustarse a nuevas preguntas ya que encontramos algunas derivaciones de respuesta que no consideramos que debían derivarse  
   
 * **Dificultades y cómo se investigaron:**
   * Realizando las primeras pruebas de consultas observamos en el sistema, la consulta 20 pregunta si se ofrece asesoramiento migratorio y el sistema lo califico como que necesita asesoramiento humano cuando podría haber respondido por si misma ya que tenía la información. 
@@ -136,6 +136,26 @@
 * **Próximos pasos y responsables:**
   * Seguir ajustando el sistema de flujo de trabajo con las respuestas a las preguntas ingresadas y seguir avanzando en lo detalles de la presentación 
 
+---
+
+### Sesión 7 — Trabajando sobre el flujo de trabajo 
+
+* **Fecha y participantes:** `09-12-2026` — `[Mathias, Franco e  Isabel]`
+* **Propósito de la sesión:** Ajustar el flujo de trabajo y realizar algunas pruebas mas de consultas  
+* **Cambios realizados y evidencia asociada:**
+  * Jugamos con la implementación de nuevas consultas para ver respuesta del sistema y localizar dónde se "traba" el flujo. 
+  * 
+  
+* **Dificultades y cómo se investigaron:**
+  *  
+  * 
+    
+* **Uso de IA o ayuda externa y cómo se verificó:**
+  * Se utiliza la IA para obtener más derivaciones de consultas y abarcar diferentes inconvenientes que pueda tener el modelo. 
+    
+    
+* **Próximos pasos y responsables:**
+  * Seguir avanzando en lo detalles de la presentación 
 
 
 
