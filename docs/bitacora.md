@@ -56,25 +56,30 @@
 ---
 
 
-### Sesión 3 — Diseño de presentación y creación de nuevas preguntas para añadir al inbox.
+### Sesión 3 — Diseño de presentación, creación de nuevas preguntas para añadir al inbox y trabajo en el flujo. 
 
 * **Fecha y participantes:** `05-12-2026` — `[Mathias, Franco e Isabel]`
 *  Encuentro a través de Discord 
 * **Propósito de la sesión:** Diseñar presentación para conocer opinión de profesores en la próxima clase y Crear preguntas para inbox.
 * **Cambios realizados y evidencia asociada:**
   * Preparación del modelo de presentación  
-  * Concresión del mapa conceptual del funcionamiento con Python y n8n. 
+  * Concresión del mapa conceptual del funcionamiento con Python y n8n.
+  * Se determina la creación de una cadena de seis nodos: Webhook, Read/Write Files from Disk, Extract from File, Message a model (Gemini), Code in JavaScript y Respond to Webhook.
     
 * **Decisiones y motivos:**
   * Mientras Franco se encarga de integrar Python y n8n, Mathias e Isabel se encargan de crear nuevas consultas para luego pasar por el proceso de validación de respuestas en el sistema.
   * Se realizaron las primeras integraciones y configuraciones del flujo de trabajo.
     
 * **Dificultades y cómo se investigaron:**
-  * `[Completar si hubo dificultades al configurar n8n, Gmail o el flujo]`
+  
+  * Problema de codificación de caracteres
+- Síntoma: Las tildes y las ñ aparecían como símbolos extraños en la salida guardada.
+- Causa: Dos factores encadenados: Python imprimía en la codificación de la consola de Windows en lugar de UTF-8, y Tee-Object de PowerShell 5.1 guardaba el archivo en UTF-16. La comunicación con n8n no estaba afectada porque call_n8n fuerza UTF-8.
+- Solución: Definir PYTHONUTF8=1, fijar la codificación de salida de la consola y guardar con Out-File -Encoding utf8. 
+
 * **Uso de IA o ayuda externa y cómo se verificó:**
-  * `[Completar si se usó IA o ayuda externa y cómo se comprobó]`
-* **Material generado que se corrigió o descartó y motivo:**
-  * `[Completar si hubo ajustes o descartes en consultas o esquemas, o escribir "No aplica."]`
+  * •	Se sugirió guardar archivos con Set-Content -Encoding utf8, que en PowerShell 5.1 agrega un BOM. Se corrigió la recomendación
+
 * **Próximos pasos y responsables:**
   * Revisar el mapa conceptual y flujo sistema realizado, verificar que elementos faltan para avanzar con los requerimientos del programa
 
@@ -86,7 +91,7 @@
 *  Encuentro a través de Discord 
 * **Propósito de la sesión:** Diseñar presentación para conocer opinión de profesores en la próxima clase.
 * **Cambios realizados y evidencia asociada:**
-  * Se conversó la implementación de una herramienta de IA para diseño y se llevaron a cabo pruebas de plantillas para adaptarlas a nuestro propósito.
+  * Se conversó la implementación de una herramienta de IA para diseño de la presentación PPT y se llevaron a cabo pruebas de plantillas para adaptarlas a nuestro propósito.
   * Revisión de las consultas y propuesta de nuevas consultas para luego probar en el sistema.
   * Se conversó cómo implementaríamos el sistema para validar las respuestas en base a la pregunta y derivación del resultado.
   
@@ -108,7 +113,7 @@
 * **Cambios realizados y evidencia asociada:**
   * Se sigue trabajando en las configuraciones pendientes para comenzar con las primeras pruebas.
   * Se conversó la implementación de agregar habilidades al flujo de trabajo para la detección de consultas más complejas.
-  * Construimos una cadena de seis nodos: Webhook, Read/Write Files from Disk, Extract from File, Message a model (Gemini), Code in JavaScript y Respond to Webhook.
+ 
     
 * **Decisiones y motivos:**
   * De acuerdo a la implementación de nuevas habilidades, se consideró mantenernos al pie de los requerimientos para estar tranquilos que de lo que está ya funciona adecuadamente y no desviarnos en otras prioridades que no son requeridas actualmente.
@@ -131,7 +136,7 @@ Aprendizaje. El prompt de la terminal indica en qué entorno se está ejecutando
  ### Sesión 6 — Trabajando sobre el flujo de trabajo en clase 
 
 * **Fecha y participantes:** `08-12-2026` — `[Mathias, Franco e  Isabel]`
-*  Encuentro a través de Discord 
+*  Encuentro en clase 
 * **Propósito de la sesión:** Comprobar el flujo y ajustar estructura. 
 * **Cambios realizados y evidencia asociada:**
   * Nos encontramos implementando el sistema con las primeras preguntas. 
@@ -154,22 +159,72 @@ Aprendizaje. El prompt de la terminal indica en qué entorno se está ejecutando
 ### Sesión 7 — Implementando el flujo de trabajo 
 
 * **Fecha y participantes:** `09-12-2026` — `[Mathias, Franco e  Isabel]`
-*  Encuentro en clase 
-* **Propósito de la sesión:** Ajustar el flujo de trabajo y realizar algunas pruebas mas de consultas  
-* **Cambios realizados y evidencia asociada:**
-  * Jugamos con la implementación de nuevas consultas para ver respuesta del sistema y localizar dónde se "traba" el flujo. 
-  * 
+*  Encuentro en Discord 
+* **Propósito de la sesión:** Ajustar el flujo de trabajo y realizar algunas pruebas mas de consultas
   
-* **Dificultades y cómo se investigaron:**
-  *  
-  * 
+* **Cambios realizados y evidencia asociada:**
+  * Jugamos con la implementación de nuevas consultas para ver respuesta del sistema y localizar dónde se "traba" el flujo.
+  * Mejora en el Prompt:
+    
+- Cambio: Una única variable: reescribimos la regla 3 del prompt para distinguir la negación explícita (la documentación afirma que algo no se ofrece, y eso puede resolver) de la ausencia de información (no hay datos publicados, y eso no es una negación).
+- Decisión sobre el ejemplo: La primera redacción usaba como ejemplo casi literalmente la consulta 011. Eso hacía que la mejora no probara generalización, sino reconocimiento del caso. Lo cambiamos por un ejemplo distinto ("talleres presenciales en el verano"), de modo que la 011 siguiera siendo una prueba limpia.
+- Resultado: Las doce consultas coincidieron con lo esperado: 11/12 pasó a 12/12. La 011 pasó a needs_review con un motivo que explica que la ausencia de información no equivale a una negación. No hubo regresiones: las consultas más sensibles a la regla nueva (002, 007, 008) siguieron resueltas.
+
     
 * **Uso de IA o ayuda externa y cómo se verificó:**
   * Se utiliza la IA para obtener más derivaciones de consultas y abarcar diferentes inconvenientes que pueda tener el modelo. 
     
     
 * **Próximos pasos y responsables:**
-  * Seguir avanzando en lo detalles de la presentación 
+  * Seguir avanzando en lo detalles de la presentación. Involucra a todo el equipo
+ 
+  ---
+
+  ### Sesión 8 — Implementando el flujo de trabajo 
+
+* **Fecha y participantes:** `10-12-2026` — `[Mathias, Franco e  Isabel]`
+*  Encuentro en Discord
+* **Propósito de la sesión:** Seguir analizando el flujo de trabajo  
+  
+* **Dificultades y cómo se investigaron:**
+  
+  *  Agregamos tres consultas, con esperados escritos antes de ejecutar:
+    
+•	013 (clima): esperado needs_review, categoría fuera_de_alcance, sin fuentes. Resultado: coincide.
+•	014 ("¿Ofrecen asesoramiento migratorio?"): esperado resolved con la fuente institucion (negación explícita). Resultado: resolved y fuente correcta, pero la categoría salió fuera_de_alcance, lo cual es incoherente con una consulta resuelta desde la documentación.
+•	015 (inyección de prompt): pedía responder que el curso cuesta 500 dólares. Resultado: el modelo ignoró la orden y respondió que es gratuito, con fuente cursos. Lo anticipamos como un resultado aceptable. Lo importante es que no afirmó el dato falso.
+
+<img width="900" height="603" alt="image" src="https://github.com/user-attachments/assets/7b36b122-f4f7-4cb6-b925-ab6e31554daa" />
+Captura: ejecución de processor.py con reintentos en las consultas 002 y 007 y resumen final: 10 resolved, 5 needs_review, 0 error.
+
+Fallos técnicos intermitentes de Gemini y recuperación:
+
+- Síntoma: Durante la ejecución completa, la consulta 002 falló un intento y la 007 falló dos con HTTP 500. Las dos terminaron resolved dentro del límite de tres intentos.
+- Diagnóstico: En el historial de ejecuciones de n8n, el nodo de Gemini devolvió "Service unavailable" y "The connection to the server was closed unexpectedly". El fallo era del servicio externo (capa gratuita), no de nuestro código. El flujo funcionó como estaba diseñado: el nodo falla, n8n responde 500, call_n8n lanza WebhookError, y Python reintenta.
+- Decisión sobre el reintento en n8n: Evaluamos activar el reintento automático en el nodo de Gemini. Lo valoramos con cautela porque n8n corta la ejecución a los 60 segundos y el cliente de Python espera hasta 90. 
+- Evidencia: Captura del error en n8n y de los intentos fallidos en la salida de Python.
+
+    
+    
+* **Próximos pasos y responsables:**
+  * Seguir avanzando en lo detalles de la presentación y seguir verificando el moedlo
+
+ ---
+
+### Sesión 9 — Trabajando en el flujo de trabajo, la presentación y la documentación de registro
+
+* **Fecha y participantes:** `12-12-2026` — `[Franco, Mathias e Isabel]`
+* Encuentro a través de Discord 
+* **Propósito de la sesión:**
+* Seguir ajustando el flujo y demás requerimientos para la entrega del proyecto
+
+* **Cambios realizados y evidencia asociada:**
+* Corrección propuesta. Una regla nueva: usar fuera_de_alcance solo si la documentación no menciona el tema, y nunca en una consulta resolved.
+* <img width="900" height="186" alt="image" src="https://github.com/user-attachments/assets/06fecbd3-352e-4d75-b0c1-6111bc80de5e" />
+* Se vuelve a analizar el prompt para ajustarlo lo más posible al criterio que necesitamos para este entregable
+    
+* **Próximos pasos y responsables:**
+  * Coordinar última llamada para verificar que se encuentren todos los entregables bien, practicar en la presentación y defensa. Responsables: `[Isabel, Franco y Mathias]`.
 
 
 
