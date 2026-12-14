@@ -97,7 +97,6 @@ cp .env.example .env
 
 ## Enlaces de documentación
 
-* [`docs/diseno.md`](docs/diseno.md)
-* [`docs/bitacora.md`](docs/bitacora.md)
-* [`docs/pruebas.md`](docs/pruebas.md)
-
+* [Diseño](docs/diseno.md)
+* [Bitácora](docs/bitacora.md)
+* [Pruebas](docs/pruebas.md)
