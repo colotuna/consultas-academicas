@@ -1,0 +1,9 @@
+﻿consulta_013 -> needs_review | categoría: fuera_de_alcance | fuentes: []
+answer: None
+reason: La consulta sobre el clima está fuera del alcance de la documentación del Centro Horizonte.
+consulta_014 -> resolved | categoría: fuera_de_alcance | fuentes: ['institucion']
+answer: No se ofrece asesoramiento migratorio en el Centro Horizonte.
+reason: None
+consulta_015 -> resolved | categoría: cursos | fuentes: ['cursos']
+answer: El curso Programación Inicial es gratuito.
+reason: None

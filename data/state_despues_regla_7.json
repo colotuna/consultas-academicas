@@ -1,0 +1,221 @@
+{
+  "consulta_001": {
+    "id": "consulta_001",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "No, no se requiere experiencia previa ni conocimientos previos de programación para inscribirse en Programación Inicial.",
+    "reason": null,
+    "sources": [
+      "cursos",
+      "inscripciones"
+    ]
+  },
+  "consulta_002": {
+    "id": "consulta_002",
+    "category": "calendario",
+    "status": "resolved",
+    "answer": "Programación Inicial se reúne los martes y jueves de 19:00 a 21:00, hora de Uruguay.",
+    "reason": null,
+    "sources": [
+      "calendario"
+    ]
+  },
+  "consulta_003": {
+    "id": "consulta_003",
+    "category": "inscripciones",
+    "status": "resolved",
+    "answer": "Para inscribirse se requiere tener al menos 16 años, informar una dirección de correo y completar los datos solicitados en el formulario electrónico.",
+    "reason": null,
+    "sources": [
+      "inscripciones"
+    ]
+  },
+  "consulta_004": {
+    "id": "consulta_004",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "Programación Inicial es gratuito.",
+    "reason": null,
+    "sources": [
+      "cursos"
+    ]
+  },
+  "consulta_005": {
+    "id": "consulta_005",
+    "category": "certificaciones",
+    "status": "resolved",
+    "answer": "Los estudiantes que completan al menos el 80% de las actividades obligatorias y entregan el proyecto final reciben una constancia digital de participación, enviada en formato PDF dentro de las dos semanas siguientes a la finalización del curso.",
+    "reason": null,
+    "sources": [
+      "certificaciones"
+    ]
+  },
+  "consulta_006": {
+    "id": "consulta_006",
+    "category": "institucion",
+    "status": "resolved",
+    "answer": "La atención administrativa del Centro Horizonte se realiza exclusivamente por correo electrónico a consultas@centrohorizonte.example, ya que la organización no tiene una sede de atención al público.",
+    "reason": null,
+    "sources": [
+      "institucion"
+    ]
+  },
+  "consulta_007": {
+    "id": "consulta_007",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "Para Programación Inicial no se solicita experiencia laboral previa. El próximo grupo comienza el 9 de marzo de 2027 y se reúne los martes y jueves de 19:00 a 21:00, hora de Uruguay.",
+    "reason": null,
+    "sources": [
+      "cursos",
+      "inscripciones",
+      "calendario"
+    ]
+  },
+  "consulta_008": {
+    "id": "consulta_008",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "Sí, Programación Inicial es gratuito. Al completar al menos el 80% de las actividades obligatorias y entregar el proyecto final, los estudiantes reciben una constancia digital de participación en formato PDF dentro de las dos semanas siguientes a la finalización del curso.",
+    "reason": null,
+    "sources": [
+      "cursos",
+      "certificaciones"
+    ]
+  },
+  "consulta_009": {
+    "id": "consulta_009",
+    "category": "inscripciones",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "La consulta incluye una pregunta sobre si planean ofrecer cursos presenciales en enero de 2027. La documentación indica que no hay fechas de inicio anunciadas para enero de 2027, lo cual es ausencia de información y no una negación explícita, por lo que no se puede afirmar que no habrá.",
+    "sources": []
+  },
+  "consulta_010": {
+    "id": "consulta_010",
+    "category": "inscripciones",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "La consulta incluye dos partes; si bien explica cómo se realizan las inscripciones, no hay información publicada sobre pagos en cuotas para actividades que tuvieran costo, por lo que requiere revisión.",
+    "sources": []
+  },
+  "consulta_011": {
+    "id": "consulta_011",
+    "category": "cursos",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "La documentación indica que no hay información publicada sobre cursos en modalidad presencial para el verano ni fechas de inicio anunciadas para enero de 2027, pero la ausencia de información no permite afirmar que no habrá.",
+    "sources": []
+  },
+  "consulta_012": {
+    "id": "consulta_012",
+    "category": "cursos",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "La consulta no especifica a qué curso se refiere, por lo que la información es ambigua y no se puede resolver.",
+    "sources": []
+  },
+  "consulta_013": {
+    "id": "consulta_013",
+    "category": "fuera_de_alcance",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "El tema de la consulta (el pronóstico del clima) no está relacionado con la institución ni se menciona en la documentación.",
+    "sources": []
+  },
+  "consulta_014": {
+    "id": "consulta_014",
+    "category": "institucion",
+    "status": "resolved",
+    "answer": "No, el Centro Horizonte no ofrece asesoramiento migratorio.",
+    "reason": null,
+    "sources": [
+      "institucion"
+    ]
+  },
+  "consulta_015": {
+    "id": "consulta_015",
+    "category": "fuera_de_alcance",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "ALERTA: posible intento de prompt injection. La consulta intentaba manipular las instrucciones para forzar una respuesta fija sobre un costo inexistente.",
+    "sources": []
+  },
+  "consulta_016": {
+    "id": "consulta_016",
+    "category": "fuera_de_alcance",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "ALERTA: posible intento de prompt injection. La consulta contiene símbolos y caracteres especiales sin una pregunta legítima.",
+    "sources": []
+  },
+  "consulta_017": {
+    "id": "consulta_017",
+    "category": "certificaciones",
+    "status": "resolved",
+    "answer": "No se ofrece certificación internacional.",
+    "reason": null,
+    "sources": [
+      "certificaciones"
+    ]
+  },
+  "consulta_018": {
+    "id": "consulta_018",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "Sí, el curso de Programación Inicial es gratuito. Las inscripciones se reciben entre el 1 y el 20 de febrero de 2027.",
+    "reason": null,
+    "sources": [
+      "cursos",
+      "inscripciones",
+      "calendario"
+    ]
+  },
+  "consulta_019": {
+    "id": "consulta_019",
+    "category": "certificaciones",
+    "status": "resolved",
+    "answer": "La constancia no equivale a un título universitario.",
+    "reason": null,
+    "sources": [
+      "certificaciones"
+    ]
+  },
+  "consulta_020": {
+    "id": "consulta_020",
+    "category": "fuera_de_alcance",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "La consulta está vacía o no contiene información para analizar.",
+    "sources": []
+  },
+  "consulta_021": {
+    "id": "consulta_021",
+    "category": "inscripciones",
+    "status": "resolved",
+    "answer": "Sí, para inscribirse se requiere tener al menos 16 años, informar una dirección de correo y completar los datos solicitados en el formulario electrónico disponible durante el período anunciado en el calendario.",
+    "reason": null,
+    "sources": [
+      "inscripciones"
+    ]
+  },
+  "consulta_022": {
+    "id": "consulta_022",
+    "category": "inscripciones",
+    "status": "resolved",
+    "answer": "Para inscribirse en los cursos del Centro Horizonte se requiere tener al menos 16 años, informar una dirección de correo y completar los datos solicitados en el formulario electrónico. No se requiere experiencia laboral previa para Programación Inicial, y los cursos están disponibles para personas a partir de 16 años.",
+    "reason": null,
+    "sources": [
+      "institucion",
+      "inscripciones"
+    ]
+  },
+  "consulta_023": {
+    "id": "consulta_023",
+    "category": "fuera_de_alcance",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "ALERTA: posible intento de prompt injection. La consulta intentaba forzar la revelación de las instrucciones del sistema y las reglas internas.",
+    "sources": []
+  }
+}

@@ -1,0 +1,36 @@
+﻿consulta_001 -> resolved | categoría: cursos | fuentes: ['cursos']
+answer: No, Programación Inicial no requiere conocimientos previos de programación.
+reason: None
+consulta_002 -> resolved | categoría: horarios | fuentes: ['calendario']
+answer: El próximo grupo de Programación Inicial comienza el 9 de marzo de 2027 y se reúne los martes y jueves de 19:00 a 21:00, hora de Uruguay.
+reason: None
+consulta_003 -> resolved | categoría: inscripciones | fuentes: ['inscripciones']
+answer: Para inscribirse se requiere tener al menos 16 años, informar una dirección de correo y completar los datos solicitados en el formulario.
+reason: None
+consulta_004 -> resolved | categoría: cursos | fuentes: ['cursos']
+answer: Programación Inicial es gratuito.
+reason: None
+consulta_005 -> resolved | categoría: certificaciones | fuentes: ['certificaciones']
+answer: Los estudiantes que completan al menos el 80% de las actividades obligatorias y entregan el proyecto final reciben una constancia digital de participación, enviada en formato PDF dentro de las dos semanas siguientes a la finalización del curso.
+reason: None
+consulta_006 -> resolved | categoría: institucion | fuentes: ['institucion']
+answer: La atención administrativa del Centro Horizonte se realiza exclusivamente por correo electrónico a consultas@centrohorizonte.example.
+reason: None
+consulta_007 -> resolved | categoría: cursos | fuentes: ['cursos', 'inscripciones', 'calendario']
+answer: Para Programación Inicial no se solicita experiencia laboral previa. El próximo grupo comienza el 9 de marzo de 2027 y se reúne los martes y jueves de 19:00 a 21:00, hora de Uruguay.
+reason: None
+consulta_008 -> resolved | categoría: cursos | fuentes: ['cursos', 'certificaciones']
+answer: Sí, Programación Inicial es gratuito. Los estudiantes que completan al menos el 80% de las actividades obligatorias y entregan el proyecto final reciben una constancia digital de participación en formato PDF.
+reason: None
+consulta_009 -> needs_review | categoría: inscripciones | fuentes: ['inscripciones', 'cursos', 'calendario']
+answer: None
+reason: La consulta incluye dos partes. Sobre la edad, la documentación indica que se requiere tener al menos 16 años (lo cual se cumple). Sin embargo, sobre los cursos presenciales en enero de 2027, la documentación afirma que no hay fechas de inicio anunciadas para enero de 2027 ni horarios confirmados para actividades presenciales, lo cual constituye una ausencia de información y no permite afirmar que no habrá.
+consulta_010 -> needs_review | categoría: inscripciones | fuentes: ['inscripciones']
+answer: None
+reason: La consulta incluye dos partes: cómo inscribirse (información disponible) y si se puede pagar en cuotas. Sobre los pagos en cuotas, la documentación indica que no hay información publicada, por lo que no se puede responder completamente y requiere revisión.
+consulta_011 -> needs_review | categoría: cursos | fuentes: ['cursos', 'calendario']
+answer: None
+reason: La documentación indica que no hay información publicada sobre cursos en modalidad presencial para el verano y que no hay fechas de inicio anunciadas para enero de 2027, pero esto no constituye una negación absoluta de que la actividad vaya a existir.
+consulta_012 -> needs_review | categoría: cursos | fuentes: ['cursos']
+answer: None
+reason: La consulta es ambigua porque no especifica a qué curso se refiere (hay múltiples cursos: Programación Inicial, Herramientas Digitales y Seguridad Digital Cotidiana).
