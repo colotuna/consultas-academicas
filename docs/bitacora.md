@@ -4,10 +4,10 @@
 ## Integrantes y acuerdos
 
 * **Integrantes:**
-  * Franco Brajús — `[Flujo de trabajo]`
-  * Mathias Musto — `[Diseño y esquema]`
-  * Isabel Perazzo — `[Estudio y Registro del proyecto]`
-* **Responsabilidades iniciales:**
+  * Franco Brajús 
+  * Mathias Musto 
+  * Isabel Perazzo 
+  * **Responsabilidades iniciales:**
   * Cada integrante adquirirá conocimiento sobre el tema y las herramientas a trabajar para identificar en qué áreas se siente más seguro y reforzar los conocimientos necesarios en los programas y temas del proyecto.
 * **Revisión entre pares:**
   * `[Completar cómo revisarán el trabajo entre pares antes de subir o dar por cerrado un avance]`
