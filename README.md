@@ -1,4 +1,4 @@
-# Consultas Académicas — Asistente Automatizado con IA
+# Consultas Académicas — Asistente Automatizado con IA diseñado para centro educativo
 
 # Documentación de la solución del equipo
 
