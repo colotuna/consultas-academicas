@@ -85,13 +85,15 @@ Recorrido de una consulta:
 Consulta primero la [Guía común de instalación](docs/instalacion.md) para requisitos base y credenciales generales.
 
 ### 1. Clonar y preparar entorno
+
 ```bash
-git clone [https://github.com/colotuna/consultas-academicas.git](https://github.com/colotuna/consultas-academicas.git)
+git clone https://github.com/colotuna/consultas-academicas.git
 cd consultas-academicas
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
+```
 
 ---
 
