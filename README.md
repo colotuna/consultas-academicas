@@ -43,7 +43,7 @@ El sistema automatiza la atención y respuesta a consultas frecuentes dirigidas 
 Construimos un prototipo para gestionar y responder consultas de **Centro Horizonte** combinando **n8n**, un procesador en **Python** (`processor.py`) y la **API de Gemini**.
 
 Recorrido de una consulta:
-1. **Ingreso:** Llega una consulta y dispara el flujo en **n8n**.
+1. **Ingreso:** Llega una consulta, python la filtra y en caso de ser válida dispara el flujo en **n8n**. 
 2. **Validación y envío:** n8n prepara los datos y los envía al procesador en Python.
 3. **Procesamiento con IA:** `processor.py` normaliza el texto, arma el prompt y consulta a la API de Gemini para clasificar o redactar una respuesta.
 4. **Respuesta y registro:** n8n recibe el resultado, registra el evento y envía la salida correspondiente.
