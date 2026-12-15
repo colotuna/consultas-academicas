@@ -82,18 +82,129 @@ Recorrido de una consulta:
 
 ## Instalación, importación y ejecución desde una copia limpia
 
-Consulta primero la [Guía común de instalación](docs/instalacion.md) para requisitos base y credenciales generales.
+Esta guía permite montar el proyecto en una computadora donde no existe nada previo. Todos los pasos parten del repositorio clonado: sin él no hay proyecto, porque el workflow, la base de conocimiento, las consultas y el procesador viven en él.
 
-### 1. Clonar y preparar entorno
+### Requisitos previos
 
-```bash
+| Requisito | Detalle |
+|---|---|
+| Git | Para clonar el repositorio por HTTPS. Si el repositorio es privado, hace falta una cuenta de GitHub con acceso a él |
+| Docker con Compose v2 | En Windows y macOS, Docker Desktop. Debe estar **iniciado** antes de seguir |
+| Python 3.11 o posterior | Verifique con `python --version` (Windows) o `python3 --version` (Linux y macOS) |
+| API key de Gemini | Propia, de la capa gratuita: https://aistudio.google.com/apikey |
+| Conexión a Internet | Para descargar la imagen de n8n y llamar a Gemini |
+
+Notas:
+
+- **No hay dependencias de Python que instalar**: `processor.py` usa solo la biblioteca estándar. No existe `requirements.txt` ni hace falta un entorno virtual ni un archivo `.env`.
+- **La clave de Gemini no se guarda en ningún archivo del repositorio**: se carga únicamente como credencial dentro de n8n (paso 4).
+- En **Windows** use **PowerShell**. No use la terminal `wsl` ni la distribución `docker-desktop` de WSL: ahí los comandos de Docker no funcionan y Python no existe.
+- En Linux y macOS reemplace `python` por `python3`.
+
+### 1. Clonar el repositorio y entrar en la carpeta
+
+```text
 git clone https://github.com/colotuna/consultas-academicas.git
 cd consultas-academicas
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
 ```
+
+**Todos los comandos siguientes se ejecutan desde esta carpeta (la raíz del repositorio)**, porque la configuración usa rutas relativas (`inbox/`, `data/state.json`). Verifique que están los archivos necesarios:
+
+```text
+dir          # Windows (PowerShell)
+ls           # Linux y macOS
+```
+
+Debe ver, como mínimo: `compose.yaml`, `processor.py`, `http_client.py`, `config.example.json`, `workflow.json` y las carpetas `knowledge/`, `inbox/` y `docs/`. Si falta alguno, el clon está incompleto.
+
+### 2. Levantar n8n con Docker
+
+Con Docker Desktop iniciado:
+
+```text
+docker compose up -d --wait
+docker compose ps
+```
+
+Verifique la versión y que la base de conocimiento esté montada dentro del contenedor:
+
+```text
+docker compose exec n8n n8n --version
+docker compose exec n8n ls -l /files/knowledge/knowledge_base.md
+```
+
+Debe mostrar la versión **2.46.5** y el archivo `knowledge_base.md`. La primera vez la descarga de la imagen puede tardar unos minutos.
+
+### 3. Crear la cuenta local de n8n
+
+Abra http://localhost:5678 y cree la cuenta de propietario con cualquier email y contraseña. Esa cuenta existe solo en esta instalación y no tiene relación con Google.
+
+### 4. Crear la credencial de Gemini
+
+1. En n8n, elija **Create → Credential** y busque **Google Gemini(PaLM) API**.
+2. Deje el **Host** por defecto (`https://generativelanguage.googleapis.com`) y pegue su **API Key**.
+3. Guarde. Debe indicar que la conexión se probó correctamente.
+
+### 5. Importar y publicar el workflow
+
+1. Cree un workflow nuevo y vacío.
+2. Abra el menú **⋯** del workflow y elija **Import → From file**; seleccione `workflow.json` del repositorio.
+3. Abra el nodo **Message a model** y **seleccione la credencial** creada en el paso 4. El archivo no incluye credenciales, por eso queda sin resolver hasta que la elija.
+4. Guarde (Ctrl+S) y **publique** el workflow, de modo que figure como *Published*.
+
+No cambie el nombre del nodo **Webhook** ni su path `consultas`: el prompt y el nodo de código los referencian. La URL de producción resultante es `http://localhost:5678/webhook/consultas`, la misma que trae `config.example.json`, así que **no hace falta crear ni copiar ningún archivo de configuración**.
+
+Modelo usado: `gemini-3.5-flash-lite`. Si no está disponible en su cuenta, consulte al mentor antes de sustituirlo.
+
+### 6. Ejecutar el procesador
+
+**Windows (PowerShell):**
+
+```powershell
+$env:PYTHONUTF8 = "1"
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+python processor.py
+```
+
+**Linux y macOS:**
+
+```bash
+python3 processor.py
+```
+
+El programa lee cada `inbox/consulta_*.txt`, la envía a n8n, valida la respuesta y guarda el resultado en `data/state.json` (la carpeta `data/` se completa al ejecutar). Al final imprime un resumen con la cantidad de consultas `resolved`, `needs_review`, `error` y omitidas.
+
+### 7. Comprobar que funcionó
+
+- El resumen no debe mostrar consultas en `error`. Algún reintento transitorio durante la ejecución (HTTP 500 de Gemini) es normal si finalmente se recupera.
+- Abra `data/state.json`: cada consulta tiene `status`, `category`, `answer` o `reason`, y `sources`.
+- Ejecute `python processor.py` otra vez: las consultas finalizadas deben aparecer como **omitidas** y no se llama a n8n.
+
+Los resultados esperados para contrastar están en [`docs/pruebas.md`](docs/pruebas.md).
+
+### Detener y retomar
+
+```text
+docker compose stop
+docker compose up -d --wait
+```
+
+El volumen conserva la cuenta, la credencial y el workflow. **No use `docker compose down -v`**: elimina esos datos.
+
+### Si algo falla
+
+| Síntoma | Causa probable | Solución |
+|---|---|---|
+| `failed to connect to the docker API` | Docker Desktop no está iniciado | Abrirlo y esperar a que el motor esté corriendo; verificar con `docker info` |
+| Mensaje sobre la distribución `docker-desktop` de WSL | Terminal equivocada | Usar PowerShell, sin entrar con `wsl` |
+| `HTTP 404` en todas las consultas | Workflow no publicado o path distinto de `consultas` | Publicar el workflow y revisar el path del nodo Webhook |
+| `HTTP 500` en todas las consultas | Credencial sin seleccionar en **Message a model** o clave inválida | Seleccionar la credencial y revisar la clave |
+| `HTTP 500` en algunas | Fallo transitorio de Gemini | El procesador reintenta. Si quedan en `error`, vuelva a ejecutar. El detalle está en **Executions** de n8n |
+| Tildes o ñ ilegibles | Codificación de la consola | Ejecutar los comandos de codificación del paso 6 |
+| `Repository not found` o error de autenticación al clonar | El repositorio es privado y la cuenta no tiene acceso, o la URL es incorrecta | Pedir acceso al repositorio, iniciar sesión con un token de acceso personal y revisar la URL |
+| `No such file or directory` al ejecutar | Se está fuera de la raíz del repositorio | Hacer `cd` a la carpeta clonada |
+| El puerto 5678 está ocupado | Otro programa lo usa | Cerrarlo; consulte al mentor antes de cambiar el puerto |
+| Código de salida 2 y mensaje de estado corrupto | `data/state.json` dañado | Restaurar una copia o renombrarlo; el programa no lo sobrescribe |
 
 ---
 
